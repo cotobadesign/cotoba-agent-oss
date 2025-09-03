@@ -69,6 +69,28 @@ Thumbs.db
 *.conv
 debug/
 
+# Claude Code settings
+.claude/*
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+.tox/
+.nox/
+
+# IDE files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Package manager files (keep lock files)
+# poetry.lock - keep this file
+# uv.lock - keep this file
+
 
 
 # Android

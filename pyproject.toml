@@ -1,0 +1,101 @@
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry]
+name = "dialogue-engine"
+version = "0.1.0"
+description = "A Python AIML 2.0 chatbot framework"
+authors = ["Your Name <you@example.com>"]
+readme = "README.md"
+packages = [{include = "programy", from = "dialogue-engine/src"}]
+
+[tool.poetry.dependencies]
+python = "^3.8"
+# Minimal core dependencies for testing infrastructure
+PyYAML = "*"
+requests = "*"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^7.4.0"
+pytest-cov = "^4.1.0"
+pytest-mock = "^3.11.1"
+toml = "^0.10.2"
+pylint = "^2.17.0"
+coverage = "^7.2.0"
+packaging = "^23.0"
+
+# NLU dependencies (can be installed separately if needed)
+# [tool.poetry.group.nlu.dependencies]
+# camphr = "0.5.23"
+# tqdm = "4.62.3"
+# spacy = "2.2.4"
+# Cython = "0.29.28"
+
+# Scripts will be run directly with `poetry run pytest` and `poetry run pytest` (both work)
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*", "*Tests"]
+python_functions = ["test_*"]
+addopts = [
+    "--strict-markers",
+    "--strict-config",
+    "--verbose",
+    "--cov=dialogue-engine/src/programy",
+    "--cov=nlu",
+    "--cov-report=html:htmlcov",
+    "--cov-report=xml:coverage.xml",
+    "--cov-report=term-missing",
+    "--cov-fail-under=80",
+    "--tb=short"
+]
+markers = [
+    "unit: Unit tests",
+    "integration: Integration tests", 
+    "slow: Slow running tests"
+]
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore::PendingDeprecationWarning"
+]
+
+[tool.coverage.run]
+source = ["dialogue-engine/src/programy", "nlu"]
+omit = [
+    "*/tests/*",
+    "*/test/*",
+    "*/__pycache__/*",
+    "*/migrations/*",
+    "*/venv/*",
+    "*/.venv/*",
+    "*/node_modules/*",
+    "*/site-packages/*",
+    "*/conftest.py"
+]
+branch = true
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "if self.debug:",
+    "if settings.DEBUG",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if 0:",
+    "if __name__ == .__main__.:",
+    "class .*\\bProtocol\\):",
+    "@(abc\\.)?abstractmethod"
+]
+show_missing = true
+precision = 2
+fail_under = 80
+
+[tool.coverage.html]
+directory = "htmlcov"
+
+[tool.coverage.xml]
+output = "coverage.xml"
